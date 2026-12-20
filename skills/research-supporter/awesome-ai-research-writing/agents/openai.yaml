@@ -1,0 +1,4 @@
+interface:
+  display_name: "Awesome AI Research Writing"
+  short_description: "Bilingual papers, research PPTs, and scientific figures"
+  default_prompt: "Use $awesome-ai-research-writing to write, translate, analyze, or review research, or create a research PPT or scientific figure from the supplied sources."
