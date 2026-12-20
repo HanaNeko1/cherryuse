@@ -1,0 +1,8 @@
+{
+  "api_url": "https://relay.example/v1/images/generations",
+  "api_key": "replace-with-your-key",
+  "model": "gpt-image-2",
+  "size": "1536x1024",
+  "quality": "high",
+  "background": "opaque"
+}

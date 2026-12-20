@@ -47,6 +47,7 @@ git --version
 | plecs-mcp | `skills/plecs-mcp/SKILL.md`（还需装 PLECS 并注册 MCP 服务，见第 7 节） |
 | academic-researcher | `skills/research-supporter/academic-researcher/SKILL.md` |
 | awesome-ai-research-writing | `skills/research-supporter/awesome-ai-research-writing/SKILL.md` |
+| academic-figure-generator | `skills/research-supporter/academic-figure-generator/SKILL.md`（首次使用前先跑 `scripts/configure.py` 配图像 API） |
 
 ### 方式 B：从原始来源安装
 
@@ -64,6 +65,7 @@ git --version
 | ppt-master | `skills.sh:hugohe3/ppt-master/ppt-master` | MIT |
 | academic-researcher | `claude-plugins:SiluPanda/academic-researcher/.claude/skills/academic-researcher` | MIT |
 | awesome-ai-research-writing | `skills.sh:zengrong233/awesome-ai-research-writing-skill/awesome-ai-research-writing` | 未标注 |
+| academic-figure-generator | `skills.sh:shandianshan/znr-skills/academic-figure-generator` | 未标注 |
 
 用法：对 Agent 说「安装技能：`clawhub:iceyliu/officecli-docx`」，或直接给对应页面的 URL。
 
@@ -84,6 +86,7 @@ git --version
 | humanizer-zh-academic | 无依赖 |
 | academic-researcher | 无依赖（纯文档型；上游未随包发 scripts/，SKILL.md 提到的 3 个 JS 脚本需自写） |
 | awesome-ai-research-writing | 无依赖（纯文档型） |
+| academic-figure-generator | Python 3 标准库；需配图像生成 API（`python scripts/configure.py`，配置写到 `%APPDATA%\academic-figure-generator\config.json`） |
 | ppt-master | 见第 8 节（需建 venv） |
 
 成功标志：输出包含 `SETUP_OK`（pdf 的 OCR 部分输出 `OCR_OK`）。
