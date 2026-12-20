@@ -44,6 +44,14 @@
 |---|---|---|
 | [`humanizer-zh-academic`](skills/humanizer-zh-academic/SKILL.md) | 中文学术写作去 AI 味，降低 AIGC 检测率 | MIT |
 
+### 科研支持（`skills/research-supporter/`）
+
+| 技能 | 用途 | 许可 |
+|---|---|---|
+| [`academic-researcher`](skills/research-supporter/academic-researcher/SKILL.md) | 科研论文工作流：IMRaD 结构、文献综述/系统综述、IEEE/APA 引文、LaTeX 模板（IEEE/APA/论文/综述/开题）、1 份 refs + 模板 | MIT |
+
+> `academic-researcher` 的 SKILL.md 提到了 3 个 JS 脚本（resolve-papers / validate-bib / check-citations），但上游仓库**未随包发布 `scripts/`**，当前只能当文档型技能用，脚本需自写。
+
 ### 演示文稿（外部安装，不在本仓库）
 
 | 技能 | 用途 | 安装方式 |
@@ -76,13 +84,15 @@ cherryuse/
     │   ├── SKILL_full.md
     │   ├── README.md
     │   └── LICENSE
-    └── document/               ← 文档类技能统一放这里
-        ├── docx/
-        ├── pdf/
-        ├── pptx/
-        ├── xlsx-manipulation/
-        ├── officecli-docx/
-        └── officecli-academic-paper/
+    ├── document/               ← 文档类技能统一放这里
+    │   ├── docx/
+    │   ├── pdf/
+    │   ├── pptx/
+    │   ├── xlsx-manipulation/
+    │   ├── officecli-docx/
+    │   └── officecli-academic-paper/
+    └── research-supporter/     ← 科研类技能放这里
+        └── academic-researcher/
 ```
 
 ## 在另一台电脑安装
@@ -107,6 +117,7 @@ cherryuse/
 | officecli-docx | `.../blob/main/skills/document/officecli-docx/SKILL.md` |
 | officecli-academic-paper | `.../blob/main/skills/document/officecli-academic-paper/SKILL.md` |
 | humanizer-zh-academic | `.../blob/main/skills/humanizer-zh-academic/SKILL.md` |
+| academic-researcher | `.../blob/main/skills/research-supporter/academic-researcher/SKILL.md` |
 
 **2. 初始化依赖**
 
@@ -129,6 +140,7 @@ powershell -ExecutionPolicy Bypass -File "<技能目录>\setup.ps1"
 | pptx | bun：pptxgenjs；Python venv：python-pptx、pillow、defusedxml、lxml；渲染需 LibreOffice |
 | xlsx-manipulation | Python venv：openpyxl |
 | officecli-* | `officecli` CLI（需单独安装）+ officecli-docx 技能 |
+| academic-researcher | 无依赖（纯文档型） |
 
 Python 环境统一置于各技能目录的 `venv/`，npm 依赖置于 `node_modules/`，两者都不提交到仓库。
 
@@ -139,6 +151,7 @@ Python 环境统一置于各技能目录的 `venv/`，npm 依赖置于 `node_mod
 - `humanizer-zh-academic`：MIT，附 LICENSE
 - `officecli-docx` / `officecli-academic-paper`：技能内**未标注许可证**。公开仓库再分发前建议先确认作者授权；如果不想依赖本仓库，可按 [DEPLOY.md](DEPLOY.md) 的「方式 B」从原始来源安装（`clawhub:iceyliu/...`）
 - `ppt-master`：MIT，**不在本仓库**，从上游 `skills.sh` 安装。它可选依赖 `PyMuPDF` 是 AGPL-3.0，所以我们默认不装（详见 DEPLOY.md 第 8 节）
+- `academic-researcher`：MIT（SKILL.md 元数据声明，上游仓库无 LICENSE 文件）
 
 ## 更新
 

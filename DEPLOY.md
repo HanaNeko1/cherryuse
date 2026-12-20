@@ -45,6 +45,7 @@ git --version
 | officecli-academic-paper | `skills/document/officecli-academic-paper/SKILL.md` |
 | humanizer-zh-academic | `skills/humanizer-zh-academic/SKILL.md` |
 | plecs-mcp | `skills/plecs-mcp/SKILL.md`（还需装 PLECS 并注册 MCP 服务，见第 7 节） |
+| academic-researcher | `skills/research-supporter/academic-researcher/SKILL.md` |
 
 ### 方式 B：从原始来源安装
 
@@ -60,6 +61,7 @@ git --version
 | officecli-academic-paper | `clawhub:iceyliu/officecli-academic-paper` | 未标注 |
 | humanizer-zh-academic | `https://skills.sh/redbaronyyyyy-eng/humanizer-zh-academic/humanizer-zh-academic` | MIT |
 | ppt-master | `skills.sh:hugohe3/ppt-master/ppt-master` | MIT |
+| academic-researcher | `claude-plugins:SiluPanda/academic-researcher/.claude/skills/academic-researcher` | MIT |
 
 用法：对 Agent 说「安装技能：`clawhub:iceyliu/officecli-docx`」，或直接给对应页面的 URL。
 
@@ -78,6 +80,7 @@ git --version
 | officecli-academic-paper | 同上，路径换成 `officecli-academic-paper`；CLI 未装时加 `-Install` |
 | tech-diagram | 同上，路径换成 `tech-diagram` |
 | humanizer-zh-academic | 无依赖 |
+| academic-researcher | 无依赖（纯文档型；上游未随包发 scripts/，SKILL.md 提到的 3 个 JS 脚本需自写） |
 | ppt-master | 见第 8 节（需建 venv） |
 
 成功标志：输出包含 `SETUP_OK`（pdf 的 OCR 部分输出 `OCR_OK`）。
