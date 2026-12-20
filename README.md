@@ -51,8 +51,11 @@
 | [`academic-researcher`](skills/research-supporter/academic-researcher/SKILL.md) | 科研论文工作流：IMRaD 结构、文献综述/系统综述、IEEE/APA 引文、LaTeX 模板（IEEE/APA/论文/综述/开题）、1 份 refs + 模板 | MIT |
 | [`awesome-ai-research-writing`](skills/research-supporter/awesome-ai-research-writing/SKILL.md) | 中英双语科研写作：翻译润色、逻辑检查、论文精读、审稿评审、科研 PPT、数据图/框架图/UML 规划 | 未标注 |
 | [`academic-figure-generator`](skills/research-supporter/academic-figure-generator/SKILL.md) | 论文配图生成：把图当论证，先抽事实账本+布局规格，写提示词 → 调 OpenAI 兼容图像端点出图 → 自检重试 | 未标注 |
+| [`translate-literature`](skills/research-supporter/translate-literature/SKILL.md) | 文献全文翻译 → **中文 Word（.docx）**：四种模式（纯全文 / 全文+讲解 / 逐段对照 / 分节+讲解），支持批量与断点续跑 | 未标注 |
 
 > `academic-researcher` 的 SKILL.md 提到了 3 个 JS 脚本（resolve-papers / validate-bib / check-citations），但上游仓库**未随包发布 `scripts/`**，当前只能当文档型技能用，脚本需自写。
+>
+> `translate-literature` 依赖仓库里已有的 `pdf` 与 `docx` 技能（提取 PDF 正文、生成 Word）。
 
 ### 演示文稿（外部安装，不在本仓库）
 
@@ -96,7 +99,8 @@ cherryuse/
     └── research-supporter/     ← 科研类技能放这里
         ├── academic-researcher/
         ├── awesome-ai-research-writing/
-        └── academic-figure-generator/
+        ├── academic-figure-generator/
+        └── translate-literature/
 ```
 
 ## 在另一台电脑安装
@@ -124,6 +128,7 @@ cherryuse/
 | academic-researcher | `.../blob/main/skills/research-supporter/academic-researcher/SKILL.md` |
 | awesome-ai-research-writing | `.../blob/main/skills/research-supporter/awesome-ai-research-writing/SKILL.md` |
 | academic-figure-generator | `.../blob/main/skills/research-supporter/academic-figure-generator/SKILL.md` |
+| translate-literature | `.../blob/main/skills/research-supporter/translate-literature/SKILL.md` |
 
 **2. 初始化依赖**
 
@@ -149,6 +154,7 @@ powershell -ExecutionPolicy Bypass -File "<技能目录>\setup.ps1"
 | academic-researcher | 无依赖（纯文档型） |
 | awesome-ai-research-writing | 无依赖（纯文档型） |
 | academic-figure-generator | Python 3 标准库（无第三方依赖）；需配图像生成 API（`scripts/configure.py`） |
+| translate-literature | Python 3 标准库；依赖 `pdf`、`docx` 两个技能（提取/生成） |
 
 Python 环境统一置于各技能目录的 `venv/`，npm 依赖置于 `node_modules/`，两者都不提交到仓库。
 
@@ -162,6 +168,7 @@ Python 环境统一置于各技能目录的 `venv/`，npm 依赖置于 `node_mod
 - `academic-researcher`：MIT（SKILL.md 元数据声明，上游仓库无 LICENSE 文件）
 - `awesome-ai-research-writing`：**未标注许可证**（上游无 LICENSE 文件，SKILL.md 亦无 license 字段）
 - `academic-figure-generator`：**未标注许可证**（上游仓库 `license: null`）
+- `translate-literature`：**未标注许可证**（上游仓库 `license: null`）
 
 ## 更新
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "文献忠实翻译"
+  short_description: "忠实翻译单篇或批量医学科研文献，生成完整可核对的Word译文"
+  default_prompt: "Use $translate-literature to translate these research papers faithfully and deliver complete Word documents."
