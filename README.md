@@ -57,6 +57,62 @@
 >
 > `translate-literature` 依赖仓库里已有的 `pdf` 与 `docx` 技能（提取 PDF 正文、生成 Word）。
 
+#### 用途与用法
+
+| 技能 | 什么场景用 | 怎么开口 |
+|---|---|---|
+| `academic-researcher` | 写论文 / 文献综述 / 开题报告，要 IEEE/APA 引文和 LaTeX 模板 | 「用 academic-researcher 写一篇 <方向> 的论文（目标 <期刊/会议>，IEEE 格式）」；它会先问清文档类型、主题、篇幅、引文格式 |
+| `awesome-ai-research-writing` | 翻译润色、逻辑检查、论文精读、审稿评审、科研 PPT、数据图/框架图规划 | 「用 awesome-ai-research-writing 把这段翻成中文」「检查一下这段的逻辑」「精读这篇论文」 |
+| `academic-figure-generator` | 画论文配图（架构图、流程图、机制图、对比图…） | 首次先跑 `python scripts/configure.py` 配图像端点；之后「用 academic-figure-generator 画一张系统架构图」 |
+| `translate-literature` | **整篇**文献翻译成中文 Word | 「用 translate-literature 把这篇论文翻译成中文」——它会先问选哪种模式：① 纯全文 ② 全文+讲解 ③ 逐段对照 ④ 分节+讲解；交付 `<原名>_<模式>_中文翻译.docx`；多篇可批量（`scripts/prepare_batch.py`） |
+
+#### 目录树
+
+```
+skills/research-supporter/
+├── academic-researcher/                 论文结构 · 引文 · LaTeX
+│   ├── SKILL.md
+│   ├── references/
+│   │   ├── ieee-citation-guide.md
+│   │   ├── apa-citation-guide.md
+│   │   ├── acm-citation-guide.md
+│   │   ├── systematic-review-prisma.md
+│   │   ├── literature-review-extraction-matrix.md
+│   │   ├── claim-evidence-map.md
+│   │   ├── reproducibility-checklist.md
+│   │   ├── statistical-reporting.md
+│   │   ├── threats-to-validity.md
+│   │   ├── revision-response-guide.md
+│   │   ├── source-evaluation.md
+│   │   ├── latex-math-guide.md
+│   │   ├── bibliography-workflows.md
+│   │   ├── official-templates.md
+│   │   └── templates/                   7 个 LaTeX 模板（IEEE/APA/论文/综述/开题）+ references.bib
+│   └── examples/                        5 份示例模板
+├── awesome-ai-research-writing/         双语科研写作 · 审稿 · 科研 PPT · 图表规划
+│   ├── SKILL.md
+│   ├── agents/
+│   │   └── openai.yaml
+│   └── references/                      11 份（prompt-routing 等）
+├── academic-figure-generator/           论文配图生成
+│   ├── SKILL.md
+│   ├── README.md
+│   ├── config.example.json
+│   └── scripts/
+│       ├── configure.py                 写图像 API 配置（%APPDATA%\academic-figure-generator\config.json）
+│       └── generate_image.py            调图像端点出图
+└── translate-literature/                全文翻译 → 中文 Word
+    ├── SKILL.md
+    ├── README.md
+    ├── agents/
+    │   └── openai.yaml
+    ├── references/
+    │   └── mode-contracts.md            四种翻译模式的契约
+    └── scripts/
+        ├── prepare_batch.py             批量预处理 / 解包 / 去重 / 清单
+        └── test_prepare_batch.py
+```
+
 ### 演示文稿（外部安装，不在本仓库）
 
 | 技能 | 用途 | 安装方式 |
